@@ -1,0 +1,110 @@
+{
+  "updatedAt": "2026-11-30 18:45",
+  "liveDate": "11.30",
+  "assistantMessage": "인포크 품절 2건 교체 끝났고, 내일 오전 10시에 2차 상품 조사 들어가요!",
+  "summary": {
+    "channels": 3,
+    "inpockItems": 6,
+    "replacedToday": 2,
+    "nextResearch": "12/01 10:00"
+  },
+  "channels": [
+    {
+      "id": "threads",
+      "name": "스레드 (@08to18_survivor)",
+      "badge": "정상 운영",
+      "tone": "rose",
+      "summary": "최근 게시: 강아지 UFO 변신볼 (11/29)",
+      "detail": "8/19 키보드 · 8/20 정수기 고정 댓글 새 제휴 링크 교체 완료",
+      "url": "https://www.threads.com/@08to18_survivor"
+    },
+    {
+      "id": "inpock",
+      "name": "인포크링크",
+      "badge": "6개 정상",
+      "tone": "blue",
+      "summary": "오늘 품절 2건 동일 모델 재고 매물로 교체 완료",
+      "detail": "퓨어나인 S9 (로켓 95,220원) · 그루브스톤 GV10 (무료배송 132,000원)",
+      "url": "https://link.inpock.co.kr/08to18_survivor"
+    },
+    {
+      "id": "research",
+      "name": "이틀 주기 상품 소싱",
+      "badge": "12/01 예정",
+      "tone": "green",
+      "summary": "유튜브 쇼츠 → 쿠팡 → ChatGPT 대본방 → 샤오홍슈 3~5개",
+      "detail": "조사 완료 후 Gmail 링크 발송 및 대본·캡션 정리",
+      "url": ""
+    },
+    {
+      "id": "notion",
+      "name": "Notion 콘텐츠 관리표",
+      "badge": "연동 완료",
+      "tone": "amber",
+      "summary": "인포크 6개 상품 · 품절 교체 이력 동기화됨",
+      "detail": "품절 감시 및 신규 게시마다 자동 업데이트",
+      "url": "https://app.notion.com/p/428f8015ec8d81f89d5afcd2b565a2a9"
+    }
+  ],
+  "schedules": [
+    {
+      "time": "매일 06:46",
+      "title": "아침 브리핑",
+      "desc": "스레드·인포크 현황 및 당일 일정 요약"
+    },
+    {
+      "time": "이틀마다 10:00",
+      "title": "스레드 신규 상품 조사",
+      "desc": "다음 실행: 2026-12-01 (화) 10:00 · 대본방 & 메일 자동 전달"
+    },
+    {
+      "time": "매일 14:00",
+      "title": "인포크링크 품절 감시",
+      "desc": "활성 상품 6개 재고 점검 및 품절 시 대체품 교체"
+    }
+  ],
+  "products": [
+    {
+      "name": "강아지 UFO 변신볼 (블루 LED 3구)",
+      "price": "18,000원",
+      "shipping": "무료배송",
+      "status": "정상",
+      "url": "https://link.coupang.com/a/i4xf7j2k8q"
+    },
+    {
+      "name": "아이시아 금관농후 고양이캔 70g 24개입",
+      "price": "33,490원",
+      "shipping": "무료배송",
+      "status": "정상",
+      "url": "https://link.coupang.com/a/gzsSSISlZ7"
+    },
+    {
+      "name": "스탠리 퀜처 H2.0 텀블러 1.18L",
+      "price": "54,150원",
+      "shipping": "로켓배송",
+      "status": "정상",
+      "url": "https://link.coupang.com/a/gttzQ73rUI"
+    },
+    {
+      "name": "큐센 Q104 LCD 기계식 키보드 핑크솔트",
+      "price": "74,800원",
+      "shipping": "로켓배송",
+      "status": "정상",
+      "url": "https://link.coupang.com/a/gq2xKVmbHU"
+    },
+    {
+      "name": "퓨어나인 셀프케어 S9 반려동물 정수기 5L",
+      "price": "95,220원",
+      "shipping": "로켓배송",
+      "status": "11/30 교체",
+      "url": "https://link.coupang.com/a/i5q5zXNn5g"
+    },
+    {
+      "name": "그루브스톤 GV10 기계식 키보드 크레용",
+      "price": "132,000원",
+      "shipping": "무료배송",
+      "status": "11/30 교체",
+      "url": "https://link.coupang.com/a/i5q9GrCdRA"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>똘똘이 AI 비서실</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./banner.png" />
+  <meta name="theme-color" content="#F6F1E7" />
+  <style>
+    :root {
+      --bg: #F6F1E7;
+      --card: #FFFDF9;
+      --border: #E8DFCF;
+      --text: #2D261E;
+      --muted: #7C7062;
+      --yellow: #F5C542;
+      --green-bg: #E7F3EA;
+      --green-tx: #2A6F43;
+      --rose-bg: #FCECED;
+      --rose-tx: #9E3845;
+      --blue-bg: #E9F1FB;
+      --blue-tx: #2C5C97;
+      --amber-bg: #FDF3DF;
+      --amber-tx: #916216;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 14px 86px;
+      line-height: 1.45;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
+    .brand-badge {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--yellow); display: grid; place-items: center;
+      font-size: 15px; font-weight: 900; color: #3A2C0A;
+    }
+    .live-pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      color: var(--green-tx); display: flex; align-items: center; gap: 5px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34A853; }
+    .hero {
+      position: relative; border-radius: 20px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--card);
+      margin-bottom: 12px; box-shadow: 0 6px 18px rgba(45,38,30,0.06);
+    }
+    .hero img { width: 100%; height: 210px; object-fit: cover; display: block; }
+    .speech {
+      position: absolute; top: 12px; left: 12px; right: 12px;
+      background: rgba(255, 253, 249, 0.94); backdrop-filter: blur(6px);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; font-size: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+    .speech strong { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+    .kpis {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 10px 8px; text-align: center;
+    }
+    .kpi .val { font-size: 16px; font-weight: 800; color: var(--text); }
+    .kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+    }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .card-title { font-weight: 800; font-size: 15px; }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+    .tone-rose { background: var(--rose-bg); color: var(--rose-tx); }
+    .tone-blue { background: var(--blue-bg); color: var(--blue-tx); }
+    .tone-green { background: var(--green-bg); color: var(--green-tx); }
+    .tone-amber { background: var(--amber-bg); color: var(--amber-tx); }
+    .card p { font-size: 13px; color: var(--text); margin-bottom: 4px; }
+    .card small { font-size: 12px; color: var(--muted); display: block; }
+    .card a.btn {
+      display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700;
+      color: #4A3A1E; text-decoration: none; background: #EFE6D5;
+      padding: 5px 10px; border-radius: 8px;
+    }
+    .item-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 12px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; margin-bottom: 8px;
+    }
+    .item-row .name { font-size: 13px; font-weight: 700; }
+    .item-row .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .updated { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; }
+    .tabbar {
+      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 28px); max-width: 452px;
+      background: rgba(255, 253, 249, 0.96); backdrop-filter: blur(10px);
+      border: 1px solid var(--border); border-radius: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px;
+      box-shadow: 0 8px 24px rgba(45,38,30,0.1);
+    }
+    .tabbar button {
+      border: none; background: transparent; padding: 8px 4px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .tabbar button.active { background: #EFE6D5; color: var(--text); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><div class="brand-badge">ㄷ</div>똘똘이 비서실</div>
+    <div class="live-pill"><span class="live-dot"></span>LIVE · <span id="live-date">--.--</span></div>
+  </div>
+
+  <div class="hero">
+    <img src="./banner.png" alt="똘똘이 비서실" />
+    <div class="speech">
+      <strong>ㄷ 똘똘이 보고</strong>
+      <span id="assistant-msg">불러오는 중...</span>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="val" id="k-ch">-</div><div class="lbl">운영 채널</div></div>
+    <div class="kpi"><div class="val" id="k-in">-</div><div class="lbl">인포크 상품</div></div>
+    <div class="kpi"><div class="val" id="k-rp">-</div><div class="lbl">오늘 교체</div></div>
+    <div class="kpi"><div class="val" id="k-nx" style="font-size:12px;padding-top:3px;">-</div><div class="lbl">다음 조사</div></div>
+  </div>
+
+  <section id="tab-home" class="grid"></section>
+  <section id="tab-schedule" class="hidden"></section>
+  <section id="tab-products" class="hidden"></section>
+
+  <div class="updated" id="updated-at"></div>
+
+  <nav class="tabbar">
+    <button class="active" data-tab="home">🏠 홈</button>
+    <button data-tab="schedule">🗓️ 일정</button>
+    <button data-tab="products">✅ 체크</button>
+  </nav>
+
+  <script>
+    const tabs = document.querySelectorAll('.tabbar button');
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tab;
+      document.getElementById('tab-home').classList.toggle('hidden', target !== 'home');
+      document.getElementById('tab-schedule').classList.toggle('hidden', target !== 'schedule');
+      document.getElementById('tab-products').classList.toggle('hidden', target !== 'products');
+    }));
+
+    fetch('./status.json?v=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('live-date').textContent = data.liveDate;
+        document.getElementById('assistant-msg').textContent = data.assistantMessage;
+        document.getElementById('k-ch').textContent = data.summary.channels + '개';
+        document.getElementById('k-in').textContent = data.summary.inpockItems + '개';
+        document.getElementById('k-rp').textContent = data.summary.replacedToday + '건';
+        document.getElementById('k-nx').textContent = data.summary.nextResearch;
+        document.getElementById('updated-at').textContent = '마지막 업데이트: ' + data.updatedAt;
+
+        document.getElementById('tab-home').innerHTML = data.channels.map(c => `
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">${c.name}</div>
+              <span class="tag tone-${c.tone}">${c.badge}</span>
+            </div>
+            <p>${c.summary}</p>
+            <small>${c.detail}</small>
+            ${c.url ? `<a class="btn" href="${c.url}" target="_blank" rel="noopener">열어보기 →</a>` : ''}
+          </div>
+        `).join('');
+
+        document.getElementById('tab-schedule').innerHTML = data.schedules.map(s => `
+          <div class="item-row">
+            <div>
+              <div class="name">${s.title}</div>
+              <div class="meta">${s.desc}</div>
+            </div>
+            <span class="tag tone-amber">${s.time}</span>
+          </div>
+        `).join('');
+
+        document.getElementById('tab-products').innerHTML = data.products.map(p => `
+          <div class="item-row">
+            <div>
+              <div class="name">${p.name}</div>
+              <div class="meta">${p.price} · ${p.shipping}</div>
+            </div>
+            <a href="${p.url}" target="_blank" rel="noopener" class="tag ${p.status.includes('교체') ? 'tone-blue' : 'tone-green'}" style="text-decoration:none;">${p.status}</a>
+          </div>
+        `).join('');
+      });
+  </script>
+</body>
+</html>
