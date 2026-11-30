@@ -3,206 +3,575 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>똘똘이 AI 비서실</title>
+  <title>똘똘이 비서실 · 사업 운영 요약판</title>
+  <meta name="theme-color" content="#FAF7F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="description" content="똘똘이가 정리한 4채널 운영 요약판. 개인 일정과 금액은 담지 않았어요." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./banner.png" />
-  <meta name="theme-color" content="#F6F1E7" />
   <style>
     :root {
-      --bg: #F6F1E7;
-      --card: #FFFDF9;
-      --border: #E8DFCF;
-      --text: #2D261E;
-      --muted: #7C7062;
-      --yellow: #F5C542;
-      --green-bg: #E7F3EA;
-      --green-tx: #2A6F43;
-      --rose-bg: #FCECED;
-      --rose-tx: #9E3845;
-      --blue-bg: #E9F1FB;
-      --blue-tx: #2C5C97;
-      --amber-bg: #FDF3DF;
-      --amber-tx: #916216;
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --ink: #2B2521;
+      --ink-soft: #6F665C;
+      --ink-mute: #A69C8E;
+      --line: #EDE7DC;
+
+      --rose-bg: linear-gradient(160deg, #FDEEF3 0%, #FBE6ED 55%, #F9E2EA 100%);
+      --rose-btn: linear-gradient(100deg, #A95272 0%, #96415F 100%);
+      --rose-ink: #97455F;
+      --rose-flag: #B45876;
+
+      --blue-bg: linear-gradient(160deg, #EDF3FC 0%, #E4EDFA 55%, #DFE9F8 100%);
+      --blue-btn: linear-gradient(100deg, #4E7CB0 0%, #3F6B9D 100%);
+      --blue-ink: #3F6B9D;
+      --blue-flag: #4E7CB0;
+
+      --green-bg: linear-gradient(160deg, #EBF4EC 0%, #E2EFE4 55%, #DCECDF 100%);
+      --green-btn: linear-gradient(100deg, #4C8563 0%, #3D7354 100%);
+      --green-ink: #3D7354;
+      --green-flag: #4C8563;
+
+      --amber-bg: linear-gradient(160deg, #FBF2DE 0%, #F8ECD3 55%, #F6E8CB 100%);
+      --amber-btn: linear-gradient(100deg, #A37A32 0%, #8E6728 100%);
+      --amber-ink: #8E6728;
+      --amber-flag: #A37A32;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { background: var(--bg); }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard",
+        "Malgun Gothic", "Noto Sans KR", sans-serif;
       background: var(--bg);
-      color: var(--text);
+      color: var(--ink);
       max-width: 480px;
       margin: 0 auto;
-      padding: 14px 14px 86px;
+      padding: 14px 16px 28px;
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
     }
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
+    body.locked { overflow: hidden; }
+
+    /* ── hero ─────────────────────────────── */
+    .hero {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 26px rgba(80, 62, 40, 0.13);
+      background: #E9DDC8;
       margin-bottom: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
-    .brand-badge {
-      width: 28px; height: 28px; border-radius: 9px;
-      background: var(--yellow); display: grid; place-items: center;
-      font-size: 15px; font-weight: 900; color: #3A2C0A;
+    .hero img {
+      width: 100%;
+      height: 248px;
+      object-fit: cover;
+      object-position: 50% 42%;
+      display: block;
     }
-    .live-pill {
-      background: var(--card); border: 1px solid var(--border);
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      color: var(--green-tx); display: flex; align-items: center; gap: 5px;
-    }
-    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #34A853; }
-    .hero {
-      position: relative; border-radius: 20px; overflow: hidden;
-      border: 1px solid var(--border); background: var(--card);
-      margin-bottom: 12px; box-shadow: 0 6px 18px rgba(45,38,30,0.06);
-    }
-    .hero img { width: 100%; height: 210px; object-fit: cover; display: block; }
     .speech {
-      position: absolute; top: 12px; left: 12px; right: 12px;
-      background: rgba(255, 253, 249, 0.94); backdrop-filter: blur(6px);
-      border: 1px solid var(--border); border-radius: 14px;
-      padding: 10px 12px; font-size: 13px; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      max-width: 76%;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 18px;
+      padding: 11px 14px 12px;
+      box-shadow: 0 6px 18px rgba(70, 52, 32, 0.12);
     }
-    .speech strong { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
-    .kpis {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+    .speech::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      bottom: -7px;
+      width: 16px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 3px;
+      transform: rotate(45deg) skew(6deg, 6deg);
+    }
+    .speech .who {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #FDF1E2;
+      color: #9A6B33;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 999px;
+      padding: 3px 9px 3px 3px;
+      margin-bottom: 6px;
+    }
+    .speech .who i {
+      display: grid;
+      place-items: center;
+      width: 17px; height: 17px;
+      background: #F7CE5B;
+      color: #4A3608;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 900;
+      font-style: normal;
+    }
+    .speech .msg {
+      position: relative;
+      z-index: 2;
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: #2A2320;
+      line-height: 1.42;
+    }
+    .speech .msg b { color: var(--rose-flag); }
+
+    /* ── summary bar ──────────────────────── */
+    .bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--card);
+      border-radius: 18px;
+      padding: 12px 2px;
+      box-shadow: 0 4px 14px rgba(80, 62, 40, 0.06);
       margin-bottom: 14px;
     }
-    .kpi {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 10px 8px; text-align: center;
+    .bar .cell { text-align: center; padding: 0 2px; }
+    .bar .cell + .cell { border-left: 1px solid var(--line); }
+    .bar .v { font-size: 16px; font-weight: 800; letter-spacing: -0.5px; }
+    .bar .l { font-size: 11.5px; color: var(--ink-mute); margin-top: 3px; letter-spacing: -0.3px; }
+    .tone-green.tx { color: var(--green-ink); }
+    .tone-rose.tx { color: var(--rose-ink); }
+    .tone-blue.tx { color: var(--blue-ink); }
+    .tone-amber.tx { color: var(--amber-ink); }
+    .tone-dark.tx { color: #2B2521; }
+
+    /* ── channel grid ─────────────────────── */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
-    .kpi .val { font-size: 16px; font-weight: 800; color: var(--text); }
-    .kpi .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 20px;
+      padding: 13px 12px 12px;
+      min-height: 186px;
+      box-shadow: 0 6px 16px rgba(80, 62, 40, 0.07), inset 0 0 0 1px rgba(255,255,255,0.55);
+      overflow: hidden;
     }
-    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .card-title { font-weight: 800; font-size: 15px; }
-    .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
-    .tone-rose { background: var(--rose-bg); color: var(--rose-tx); }
-    .tone-blue { background: var(--blue-bg); color: var(--blue-tx); }
-    .tone-green { background: var(--green-bg); color: var(--green-tx); }
-    .tone-amber { background: var(--amber-bg); color: var(--amber-tx); }
-    .card p { font-size: 13px; color: var(--text); margin-bottom: 4px; }
-    .card small { font-size: 12px; color: var(--muted); display: block; }
-    .card a.btn {
-      display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700;
-      color: #4A3A1E; text-decoration: none; background: #EFE6D5;
-      padding: 5px 10px; border-radius: 8px;
+    .card.rose  { background: var(--rose-bg); }
+    .card.blue  { background: var(--blue-bg); }
+    .card.green { background: var(--green-bg); }
+    .card.amber { background: var(--amber-bg); }
+    .card .head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .card .title {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 15px; font-weight: 800; letter-spacing: -0.4px;
+      white-space: nowrap;
     }
-    .item-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 11px 12px; background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; margin-bottom: 8px;
+    .card .badge {
+      flex: none;
+      background: rgba(255, 255, 255, 0.86);
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      color: #5D5449;
     }
-    .item-row .name { font-size: 13px; font-weight: 700; }
-    .item-row .meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .updated { text-align: center; font-size: 11px; color: var(--muted); margin-top: 14px; }
-    .tabbar {
-      position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: calc(100% - 28px); max-width: 452px;
-      background: rgba(255, 253, 249, 0.96); backdrop-filter: blur(10px);
-      border: 1px solid var(--border); border-radius: 18px;
-      display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px;
-      box-shadow: 0 8px 24px rgba(45,38,30,0.1);
+    .card.rose  .badge { color: var(--rose-flag); }
+    .card.blue  .badge { color: var(--blue-flag); }
+    .card.green .badge { color: var(--green-flag); }
+    .card.amber .badge { color: var(--amber-flag); }
+    .card .lines { margin: 10px 0 12px; }
+    .card .lines p {
+      font-size: 12px;
+      color: #574E44;
+      letter-spacing: -0.3px;
+      line-height: 1.5;
+      word-break: keep-all;
     }
-    .tabbar button {
-      border: none; background: transparent; padding: 8px 4px; border-radius: 12px;
-      font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer;
+    .card .lines p + p { margin-top: 1px; }
+    .card .lines p:first-child { font-weight: 700; color: #3B332C; }
+    .card .btn {
+      margin-top: auto;
+      width: 100%;
+      height: 44px;
+      border: none;
+      border-radius: 14px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(60, 40, 25, 0.18);
+      transition: transform .12s ease, filter .12s ease;
     }
-    .tabbar button.active { background: #EFE6D5; color: var(--text); }
-    .hidden { display: none; }
+    .card .btn:active { transform: scale(0.975); filter: brightness(1.04); }
+    .card .btn .arw { font-size: 16px; opacity: .92; }
+    .card.rose  .btn { background: var(--rose-btn); }
+    .card.blue  .btn { background: var(--blue-btn); }
+    .card.green .btn { background: var(--green-btn); }
+    .card.amber .btn { background: var(--amber-btn); }
+
+    /* ── footer ───────────────────────────── */
+    footer {
+      margin-top: 26px;
+      text-align: center;
+      color: #ADA597;
+      font-size: 12.5px;
+      line-height: 1.95;
+      letter-spacing: -0.3px;
+    }
+    footer .stamp {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #C0B8AB;
+    }
+
+    /* ── sheet ────────────────────────────── */
+    .scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(40, 32, 24, 0.36);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .22s ease;
+      z-index: 40;
+    }
+    .scrim.on { opacity: 1; pointer-events: auto; }
+    .sheet {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      transform: translate(-50%, 102%);
+      transition: transform .28s cubic-bezier(.22,.9,.28,1);
+      background: #FFFDFA;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -12px 40px rgba(50, 36, 22, 0.22);
+      max-height: 88vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 18px calc(26px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+    .sheet.on { transform: translate(-50%, 0); }
+    .sheet .grab {
+      width: 42px; height: 4px; border-radius: 99px;
+      background: #E2DACE; margin: 2px auto 12px;
+    }
+    .sheet-head {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      margin-bottom: 4px;
+    }
+    .sheet-head .h-title {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 19px; font-weight: 800; letter-spacing: -0.5px;
+    }
+    .sheet-head .h-title .b {
+      background: rgba(0,0,0,0.05);
+      border-radius: 999px; padding: 3px 9px;
+      font-size: 11px; font-weight: 800; color: #6A6055;
+    }
+    .x {
+      flex: none; width: 32px; height: 32px; border-radius: 50%;
+      border: none; background: #F1EBE1; color: #6A6055;
+      font-size: 16px; font-weight: 700; cursor: pointer; line-height: 1;
+    }
+    .lead { font-size: 12.5px; color: var(--ink-mute); margin: 2px 0 14px; letter-spacing: -0.3px; }
+
+    .stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-bottom: 18px;
+    }
+    .stat {
+      background: #F8F4EC;
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+    .stat .k { font-size: 11px; color: var(--ink-mute); letter-spacing: -0.2px; }
+    .stat .v { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; margin-top: 1px; }
+
+    .sec { margin-bottom: 18px; }
+    .sec > h3 {
+      font-size: 12px; font-weight: 800; color: #8A8073;
+      letter-spacing: -0.2px; margin-bottom: 8px;
+    }
+    .row {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid #F2ECE2;
+    }
+    .row:last-child { border-bottom: none; }
+    .row .txt { flex: 1; min-width: 0; }
+    .row .m { font-size: 13.5px; font-weight: 700; letter-spacing: -0.3px; color: #2B2521; }
+    .row .s { font-size: 12px; color: var(--ink-mute); margin-top: 2px; letter-spacing: -0.2px; }
+    .row .flag {
+      flex: none; font-size: 10.5px; font-weight: 800; color: #5F564B;
+      background: #F1EBE1; border-radius: 999px; padding: 3px 8px; margin-top: 1px;
+    }
+    .row a.m { color: #2B2521; text-decoration: none; border-bottom: 1px solid #E6DED1; }
+    .row a.m:active { color: var(--ink-mute); }
+
+    .linkrow { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+    .linkrow a {
+      flex: 1 1 auto; min-width: 46%;
+      text-align: center; text-decoration: none;
+      background: #F6F1E7; color: #5B5147;
+      font-size: 13px; font-weight: 800; letter-spacing: -0.2px;
+      padding: 12px 10px; border-radius: 13px;
+    }
+    .linkrow a:active { background: #EFE7D9; }
+
+    .checks { display: grid; gap: 4px; margin-bottom: 16px; }
+    .check {
+      display: flex; align-items: center; gap: 10px;
+      padding: 11px 2px;
+      border-bottom: 1px solid #F2ECE2;
+      font-size: 13.5px; letter-spacing: -0.3px;
+      cursor: pointer;
+    }
+    .check:last-child { border-bottom: none; }
+    .check input {
+      appearance: none; -webkit-appearance: none;
+      width: 21px; height: 21px; flex: none;
+      border-radius: 7px; border: 1.6px solid #DED4C4; background: #fff;
+      display: grid; place-items: center; cursor: pointer;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .check input::after {
+      content: "✓"; font-size: 13px; font-weight: 900; color: #fff;
+      opacity: 0; transform: scale(.6); transition: opacity .12s, transform .12s;
+    }
+    .check input:checked::after { opacity: 1; transform: scale(1); }
+    .check.done span { color: #B4AB9D; text-decoration: line-through; }
+    .sheet[data-tone="rose"]  .check input:checked { background: #A95272; border-color: #A95272; }
+    .sheet[data-tone="blue"]  .check input:checked { background: #4E7CB0; border-color: #4E7CB0; }
+    .sheet[data-tone="green"] .check input:checked { background: #4C8563; border-color: #4C8563; }
+    .sheet[data-tone="amber"] .check input:checked { background: #A37A32; border-color: #A37A32; }
+
+    .memo-wrap label {
+      display: block; font-size: 12px; font-weight: 800; color: #8A8073;
+      margin-bottom: 6px;
+    }
+    .memo-wrap textarea {
+      width: 100%; min-height: 84px; resize: vertical;
+      border: 1px solid #EEE7DB; border-radius: 14px;
+      background: #FBF8F2; color: #2B2521;
+      font-family: inherit; font-size: 13px; line-height: 1.55;
+      padding: 11px 12px; letter-spacing: -0.2px;
+    }
+    .memo-wrap textarea:focus { outline: 2px solid #E7DECD; outline-offset: -1px; }
+    .memo-hint { font-size: 11px; color: #B8AF9F; margin-top: 5px; text-align: right; min-height: 14px; }
+
+    @media (max-width: 360px) {
+      .card .title { font-size: 14px; }
+      .card .lines p { font-size: 11.5px; }
+      .card .btn { font-size: 13.5px; padding: 0 12px; }
+      .hero img { height: 224px; }
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand"><div class="brand-badge">ㄷ</div>똘똘이 비서실</div>
-    <div class="live-pill"><span class="live-dot"></span>LIVE · <span id="live-date">--.--</span></div>
-  </div>
-
   <div class="hero">
-    <img src="./banner.png" alt="똘똘이 비서실" />
+    <img src="./banner.png" alt="노란 ㄷ 똘똘이가 사무실 책상 앞에 앉아 있는 배너" />
     <div class="speech">
-      <strong>ㄷ 똘똘이 보고</strong>
-      <span id="assistant-msg">불러오는 중...</span>
+      <div class="who"><i>ㄷ</i> 똘똘이</div>
+      <div class="msg" id="assistant-msg">불러오는 중…</div>
     </div>
   </div>
 
-  <div class="kpis">
-    <div class="kpi"><div class="val" id="k-ch">-</div><div class="lbl">운영 채널</div></div>
-    <div class="kpi"><div class="val" id="k-in">-</div><div class="lbl">인포크 상품</div></div>
-    <div class="kpi"><div class="val" id="k-rp">-</div><div class="lbl">오늘 교체</div></div>
-    <div class="kpi"><div class="val" id="k-nx" style="font-size:12px;padding-top:3px;">-</div><div class="lbl">다음 조사</div></div>
+  <div class="bar" id="bar"></div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <div>홈 화면에 추가하면 앱처럼 열려요</div>
+    <div>사업 운영 요약판 · 개인 일정과 금액은 담지 않았어요</div>
+    <div>메모와 체크는 이 기기에만 저장돼요</div>
+    <div class="stamp" id="stamp"></div>
+  </footer>
+
+  <div class="scrim" id="scrim"></div>
+  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" data-tone="rose">
+    <div class="grab"></div>
+    <div class="sheet-head">
+      <div class="h-title" id="sheet-title"></div>
+      <button class="x" id="sheet-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="lead" id="sheet-lead"></div>
+    <div id="sheet-body"></div>
   </div>
 
-  <section id="tab-home" class="grid"></section>
-  <section id="tab-schedule" class="hidden"></section>
-  <section id="tab-products" class="hidden"></section>
-
-  <div class="updated" id="updated-at"></div>
-
-  <nav class="tabbar">
-    <button class="active" data-tab="home">🏠 홈</button>
-    <button data-tab="schedule">🗓️ 일정</button>
-    <button data-tab="products">✅ 체크</button>
-  </nav>
-
   <script>
-    const tabs = document.querySelectorAll('.tabbar button');
-    tabs.forEach(btn => btn.addEventListener('click', () => {
-      tabs.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      const target = btn.dataset.tab;
-      document.getElementById('tab-home').classList.toggle('hidden', target !== 'home');
-      document.getElementById('tab-schedule').classList.toggle('hidden', target !== 'schedule');
-      document.getElementById('tab-products').classList.toggle('hidden', target !== 'products');
-    }));
+    const LS = 'ttolttol:v1:';
+    const store = {
+      get(k, d) { try { const v = localStorage.getItem(LS + k); return v === null ? d : v; } catch (e) { return d; } },
+      set(k, v) { try { localStorage.setItem(LS + k, v); } catch (e) {} }
+    };
+    const esc = s => String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
-    fetch('./status.json?v=' + Date.now())
+    let DATA = null;
+    let current = null;
+
+    const MODAL_LABEL = { threads: '스레드', inpock: '인포크·쿠팡', instagram: '인스타 릴스', youtube: '유튜브 쇼츠' };
+    const TONE_VAR = {
+      rose: 'var(--rose-ink)', blue: 'var(--blue-ink)',
+      green: 'var(--green-ink)', amber: 'var(--amber-ink)'
+    };
+
+    fetch('./status.json?v=' + Date.now(), { cache: 'no-store' })
       .then(r => r.json())
-      .then(data => {
-        document.getElementById('live-date').textContent = data.liveDate;
-        document.getElementById('assistant-msg').textContent = data.assistantMessage;
-        document.getElementById('k-ch').textContent = data.summary.channels + '개';
-        document.getElementById('k-in').textContent = data.summary.inpockItems + '개';
-        document.getElementById('k-rp').textContent = data.summary.replacedToday + '건';
-        document.getElementById('k-nx').textContent = data.summary.nextResearch;
-        document.getElementById('updated-at').textContent = '마지막 업데이트: ' + data.updatedAt;
-
-        document.getElementById('tab-home').innerHTML = data.channels.map(c => `
-          <div class="card">
-            <div class="card-head">
-              <div class="card-title">${c.name}</div>
-              <span class="tag tone-${c.tone}">${c.badge}</span>
-            </div>
-            <p>${c.summary}</p>
-            <small>${c.detail}</small>
-            ${c.url ? `<a class="btn" href="${c.url}" target="_blank" rel="noopener">열어보기 →</a>` : ''}
-          </div>
-        `).join('');
-
-        document.getElementById('tab-schedule').innerHTML = data.schedules.map(s => `
-          <div class="item-row">
-            <div>
-              <div class="name">${s.title}</div>
-              <div class="meta">${s.desc}</div>
-            </div>
-            <span class="tag tone-amber">${s.time}</span>
-          </div>
-        `).join('');
-
-        document.getElementById('tab-products').innerHTML = data.products.map(p => `
-          <div class="item-row">
-            <div>
-              <div class="name">${p.name}</div>
-              <div class="meta">${p.price} · ${p.shipping}</div>
-            </div>
-            <a href="${p.url}" target="_blank" rel="noopener" class="tag ${p.status.includes('교체') ? 'tone-blue' : 'tone-green'}" style="text-decoration:none;">${p.status}</a>
-          </div>
-        `).join('');
+      .then(render)
+      .catch(() => {
+        document.getElementById('assistant-msg').textContent = '지금은 연결이 잠깐 끊겼어요. 잠시 뒤에 다시 열어볼게요.';
       });
+
+    function render(data) {
+      DATA = data;
+      document.getElementById('assistant-msg').innerHTML = data.assistantMessage || '';
+      document.getElementById('stamp').textContent = '마지막 확인 ' + (data.checkedAt || data.updatedAt || '');
+
+      document.getElementById('bar').innerHTML = (data.bar || []).map(c => `
+        <div class="cell">
+          <div class="v ${esc(c.tone)} tx">${esc(c.value)}</div>
+          <div class="l">${esc(c.label)}</div>
+        </div>`).join('');
+
+      document.getElementById('grid').innerHTML = (data.channels || []).map(ch => `
+        <article class="card ${esc(ch.tone)}">
+          <div class="head">
+            <div class="title"><span>${esc(ch.emoji)}</span>${esc(ch.name)}</div>
+            <span class="badge">${esc(ch.badge)}</span>
+          </div>
+          <div class="lines">${(ch.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}</div>
+          <button class="btn" data-ch="${esc(ch.id)}" aria-label="${esc(ch.name)} 상세 보기">
+            <span>상세 보기</span><span class="arw">→</span>
+          </button>
+        </article>`).join('');
+
+      document.querySelectorAll('.card .btn').forEach(btn => {
+        btn.addEventListener('click', () => openSheet(btn.dataset.ch));
+      });
+    }
+
+    function openSheet(id) {
+      const ch = (DATA.channels || []).find(c => c.id === id);
+      if (!ch) return;
+      current = ch;
+      const sheet = document.getElementById('sheet');
+      const d = ch.detail || {};
+
+      sheet.dataset.tone = ch.tone;
+      document.getElementById('sheet-title').innerHTML =
+        `<span>${esc(ch.emoji)}</span><span>${esc(ch.name)}</span><span class="b" style="background:${tint(ch.tone)};color:${TONE_VAR[ch.tone]}">${esc(ch.badge)}</span>`;
+      document.getElementById('sheet-lead').textContent = d.lead || '';
+
+      let html = '';
+
+      if (d.stats && d.stats.length) {
+        html += `<div class="stats">${d.stats.map(s => `
+          <div class="stat"><div class="k">${esc(s.k)}</div>
+          <div class="v" style="color:${TONE_VAR[ch.tone]}">${esc(s.v)}</div></div>`).join('')}</div>`;
+      }
+
+      (d.sections || []).forEach(sec => {
+        html += `<section class="sec"><h3>${esc(sec.title)}</h3>`;
+        html += (sec.items || []).map(it => `
+          <div class="row">
+            <div class="txt">
+              ${it.url
+                ? `<a class="m" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.main)}</a>`
+                : `<div class="m">${esc(it.main)}</div>`}
+              ${it.sub ? `<div class="s">${esc(it.sub)}</div>` : ''}
+            </div>
+            ${it.flag ? `<span class="flag">${esc(it.flag)}</span>` : ''}
+          </div>`).join('');
+        html += `</section>`;
+      });
+
+      if (d.links && d.links.length) {
+        html += `<div class="linkrow">${d.links.map(l => `
+          <a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`).join('')}</div>`;
+      }
+
+      if (d.checks && d.checks.length) {
+        html += `<section class="sec"><h3>체크리스트</h3><div class="checks">`;
+        html += d.checks.map(c => {
+          const key = 'check:' + ch.id + ':' + c.id;
+          const on = store.get(key, '0') === '1';
+          return `<label class="check ${on ? 'done' : ''}">
+            <input type="checkbox" data-key="${esc(key)}" ${on ? 'checked' : ''} />
+            <span>${esc(c.label)}</span>
+          </label>`;
+        }).join('');
+        html += `</div></section>`;
+      }
+
+      html += `<div class="memo-wrap">
+        <label for="memo">메모</label>
+        <textarea id="memo" data-key="memo:${esc(ch.id)}" placeholder="이 채널에 남길 메모를 적어두세요">${esc(store.get('memo:' + ch.id, ''))}</textarea>
+        <div class="memo-hint" id="memo-hint"></div>
+      </div>`;
+
+      document.getElementById('sheet-body').innerHTML = html;
+
+      document.querySelectorAll('#sheet-body .check input').forEach(inp => {
+        inp.addEventListener('change', () => {
+          store.set(inp.dataset.key, inp.checked ? '1' : '0');
+          inp.closest('.check').classList.toggle('done', inp.checked);
+        });
+      });
+
+      const memo = document.getElementById('memo');
+      const hint = document.getElementById('memo-hint');
+      let t = null;
+      memo.addEventListener('input', () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          store.set(memo.dataset.key, memo.value);
+          hint.textContent = '이 기기에 저장했어요';
+          setTimeout(() => { if (hint) hint.textContent = ''; }, 1600);
+        }, 300);
+      });
+
+      document.getElementById('scrim').classList.add('on');
+      document.body.classList.add('locked');
+      sheet.scrollTop = 0;
+      requestAnimationFrame(() => sheet.classList.add('on'));
+      document.getElementById('sheet-close').focus({ preventScroll: true });
+    }
+
+    function closeSheet() {
+      const sheet = document.getElementById('sheet');
+      sheet.classList.remove('on');
+      document.getElementById('scrim').classList.remove('on');
+      document.body.classList.remove('locked');
+      current = null;
+    }
+
+    function tint(tone) {
+      return {
+        rose: 'rgba(169,82,114,0.10)', blue: 'rgba(78,124,176,0.10)',
+        green: 'rgba(76,133,99,0.10)', amber: 'rgba(163,122,50,0.12)'
+      }[tone] || 'rgba(0,0,0,0.05)';
+    }
+
+    document.getElementById('scrim').addEventListener('click', closeSheet);
+    document.getElementById('sheet-close').addEventListener('click', closeSheet);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && document.getElementById('sheet').classList.contains('on')) closeSheet();
+    });
   </script>
 </body>
 </html>

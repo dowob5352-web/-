@@ -1,110 +1,185 @@
 {
-  "updatedAt": "2026-11-30 18:45",
-  "liveDate": "11.30",
-  "assistantMessage": "인포크 품절 2건 교체 끝났고, 내일 오전 10시에 2차 상품 조사 들어가요!",
-  "summary": {
-    "channels": 3,
-    "inpockItems": 6,
-    "replacedToday": 2,
-    "nextResearch": "12/01 10:00"
-  },
+  "updatedAt": "2026-12-01 07:20",
+  "checkedAt": "2026-12-01 06:48",
+  "liveDate": "12.01",
+  "assistantMessage": "오늘 오전 <b>10시</b> 2차 상품 조사 들어가요! 인포크 상품 <b>6개</b>는 전부 판매 중이에요.",
+  "bar": [
+    { "value": "4채널", "label": "운영·계획", "tone": "green" },
+    { "value": "2건", "label": "오늘 일정", "tone": "dark" },
+    { "value": "0건", "label": "확인 대기", "tone": "amber" },
+    { "value": "6개", "label": "등록 상품", "tone": "dark" }
+  ],
   "channels": [
     {
       "id": "threads",
-      "name": "스레드 (@08to18_survivor)",
-      "badge": "정상 운영",
+      "emoji": "🧵",
+      "name": "스레드",
+      "badge": "시범 운영",
       "tone": "rose",
-      "summary": "최근 게시: 강아지 UFO 변신볼 (11/29)",
-      "detail": "8/19 키보드 · 8/20 정수기 고정 댓글 새 제휴 링크 교체 완료",
-      "url": "https://www.threads.com/@08to18_survivor"
+      "lines": ["@08to18_survivor", "이틀마다 10시 상품 조사"],
+      "detail": {
+        "lead": "첫 게시물 1건 · 외부 댓글 0건 · 프로필 방문 0",
+        "stats": [
+          { "k": "조회수", "v": "46회" },
+          { "k": "조회한 사람", "v": "39명" },
+          { "k": "좋아요", "v": "1" },
+          { "k": "댓글", "v": "1 (본인)" }
+        ],
+        "sections": [
+          {
+            "title": "게시물",
+            "items": [
+              {
+                "main": "강아지 UFO 변신볼 (블루 LED 3구)",
+                "sub": "2026-11-29 21:33 게시 · 조회 46회 · 좋아요 1 · 외부 댓글 0",
+                "url": "https://www.threads.com/@08to18_survivor/post/DgU1RdwjF24"
+              }
+            ]
+          },
+          {
+            "title": "다음 일정",
+            "items": [
+              { "main": "2차 상품 조사", "sub": "2026-12-01(화) 10:00 · 대본방 정리 후 Gmail 전달" }
+            ]
+          },
+          {
+            "title": "지키는 규칙",
+            "items": [
+              { "main": "게시는 승인받은 뒤에만", "sub": "완성안을 보고 승인해 주시면 올려요" },
+              { "main": "첫 댓글 순서", "sub": "쿠팡 파트너스 고지 → 프로필링크 참고해주세요! → 제휴 링크" },
+              { "main": "본문에 해시태그 없음", "sub": "실제로 써보지 않은 상품은 써본 것처럼 쓰지 않아요" }
+            ]
+          }
+        ],
+        "links": [
+          { "label": "프로필 열기", "url": "https://www.threads.com/@08to18_survivor" },
+          { "label": "첫 게시물 열기", "url": "https://www.threads.com/@08to18_survivor/post/DgU1RdwjF24" }
+        ],
+        "checks": [
+          { "id": "t1", "label": "10시 2차 조사 결과 확인" },
+          { "id": "t2", "label": "새 게시물 승인 여부 정하기" }
+        ]
+      }
     },
     {
       "id": "inpock",
-      "name": "인포크링크",
-      "badge": "6개 정상",
+      "emoji": "🔗",
+      "name": "인포크·쿠팡",
+      "badge": "6개",
       "tone": "blue",
-      "summary": "오늘 품절 2건 동일 모델 재고 매물로 교체 완료",
-      "detail": "퓨어나인 S9 (로켓 95,220원) · 그루브스톤 GV10 (무료배송 132,000원)",
-      "url": "https://link.inpock.co.kr/08to18_survivor"
+      "lines": ["매일 14시 품절 감시", "Notion 관리표 연동"],
+      "detail": {
+        "lead": "등록 상품 6개 전원 판매 중 · 오늘 품절 0건",
+        "stats": [
+          { "k": "전체 방문", "v": "43" },
+          { "k": "오늘 방문", "v": "3" },
+          { "k": "등록 상품", "v": "6개" },
+          { "k": "판매 중", "v": "6개" }
+        ],
+        "sections": [
+          {
+            "title": "등록 상품 (최신순)",
+            "items": [
+              { "main": "강아지 UFO 변신볼 (블루 LED 3구)", "sub": "18,000원 · 무료배송 · 총 클릭 2", "flag": "정상", "url": "https://link.coupang.com/a/i4xf7j2k8q" },
+              { "main": "아이시아 금관농후 고양이캔 70g 24개입", "sub": "33,490원 · 무료배송 · 총 클릭 0", "flag": "정상", "url": "https://link.coupang.com/a/gzsSSISlZ7" },
+              { "main": "스탠리 퀜처 H2.0 텀블러 1.18L", "sub": "54,150원 · 로켓배송 · 총 클릭 1", "flag": "정상", "url": "https://link.coupang.com/a/gttzQ73rUI" },
+              { "main": "큐센 Q104 LCD 기계식 키보드 핑크솔트", "sub": "74,800원 · 로켓배송 · 총 클릭 1", "flag": "정상", "url": "https://link.coupang.com/a/gq2xKVmbHU" },
+              { "main": "퓨어나인 셀프케어 S9 반려동물 정수기 5L", "sub": "95,220원 · 로켓배송 · 총 클릭 0", "flag": "11/30 교체", "url": "https://link.coupang.com/a/i5q5zXNn5g" },
+              { "main": "그루브스톤 GV10 기계식 키보드 크레용", "sub": "132,000원 · 무료배송 · 총 클릭 0", "flag": "11/30 교체", "url": "https://link.coupang.com/a/i5q9GrCdRA" }
+            ]
+          },
+          {
+            "title": "다음 일정",
+            "items": [
+              { "main": "품절 감시", "sub": "2026-12-01(화) 14:00 · 6개 재고 확인, 품절이면 같은 모델 대체품으로 교체" }
+            ]
+          }
+        ],
+        "links": [
+          { "label": "인포크링크 열기", "url": "https://link.inpock.co.kr/08to18_survivor" },
+          { "label": "Notion 관리표", "url": "https://app.notion.com/p/428f8015ec8d81f89d5afcd2b565a2a9" }
+        ],
+        "checks": [
+          { "id": "i1", "label": "14시 품절 감시 결과 확인" },
+          { "id": "i2", "label": "퓨어나인 S9 판매 상태 보기" },
+          { "id": "i3", "label": "그루브스톤 GV10 판매 상태 보기" }
+        ]
+      }
     },
     {
-      "id": "research",
-      "name": "이틀 주기 상품 소싱",
-      "badge": "12/01 예정",
+      "id": "instagram",
+      "emoji": "📸",
+      "name": "인스타 릴스",
+      "badge": "개설 예정",
       "tone": "green",
-      "summary": "유튜브 쇼츠 → 쿠팡 → ChatGPT 대본방 → 샤오홍슈 3~5개",
-      "detail": "조사 완료 후 Gmail 링크 발송 및 대본·캡션 정리",
-      "url": ""
+      "lines": ["다음 주 숏폼 개설 예정", "전용 인포크링크 확장 대기"],
+      "detail": {
+        "lead": "아직 계정 전 단계 · 스레드 소재를 세로 영상으로 재사용할 계획",
+        "stats": [
+          { "k": "상태", "v": "개설 예정" },
+          { "k": "형식", "v": "릴스" },
+          { "k": "시작", "v": "다음 주" },
+          { "k": "링크", "v": "확장 대기" }
+        ],
+        "sections": [
+          {
+            "title": "준비 순서",
+            "items": [
+              { "main": "1. 계정 이름·핸들 정하기", "sub": "스레드와 같은 이름으로 묶으면 알아보기 쉬워요" },
+              { "main": "2. 프로필에 인포크링크 걸기", "sub": "지금 쓰는 링크에 인스타 채널을 추가하는 방식" },
+              { "main": "3. 첫 릴스 1편", "sub": "이미 올린 스레드 소재(강아지 UFO 변신볼)를 세로 영상으로 다시 쓰기" },
+              { "main": "4. 반응 보고 주기 정하기", "sub": "조회·저장 수를 보고 다음 소재를 고르는 기준 만들기" }
+            ]
+          }
+        ],
+        "links": [
+          { "label": "인포크링크 열기", "url": "https://link.inpock.co.kr/08to18_survivor" }
+        ],
+        "checks": [
+          { "id": "g1", "label": "인스타 계정 이름 정하기" },
+          { "id": "g2", "label": "인포크링크에 인스타 채널 추가" },
+          { "id": "g3", "label": "첫 릴스 소재 고르기" }
+        ]
+      }
     },
     {
-      "id": "notion",
-      "name": "Notion 콘텐츠 관리표",
-      "badge": "연동 완료",
+      "id": "youtube",
+      "emoji": "🎬",
+      "name": "유튜브 쇼츠",
+      "badge": "개설 예정",
       "tone": "amber",
-      "summary": "인포크 6개 상품 · 품절 교체 이력 동기화됨",
-      "detail": "품절 감시 및 신규 게시마다 자동 업데이트",
-      "url": "https://app.notion.com/p/428f8015ec8d81f89d5afcd2b565a2a9"
-    }
-  ],
-  "schedules": [
-    {
-      "time": "매일 06:46",
-      "title": "아침 브리핑",
-      "desc": "스레드·인포크 현황 및 당일 일정 요약"
-    },
-    {
-      "time": "이틀마다 10:00",
-      "title": "스레드 신규 상품 조사",
-      "desc": "다음 실행: 2026-12-01 (화) 10:00 · 대본방 & 메일 자동 전달"
-    },
-    {
-      "time": "매일 14:00",
-      "title": "인포크링크 품절 감시",
-      "desc": "활성 상품 6개 재고 점검 및 품절 시 대체품 교체"
-    }
-  ],
-  "products": [
-    {
-      "name": "강아지 UFO 변신볼 (블루 LED 3구)",
-      "price": "18,000원",
-      "shipping": "무료배송",
-      "status": "정상",
-      "url": "https://link.coupang.com/a/i4xf7j2k8q"
-    },
-    {
-      "name": "아이시아 금관농후 고양이캔 70g 24개입",
-      "price": "33,490원",
-      "shipping": "무료배송",
-      "status": "정상",
-      "url": "https://link.coupang.com/a/gzsSSISlZ7"
-    },
-    {
-      "name": "스탠리 퀜처 H2.0 텀블러 1.18L",
-      "price": "54,150원",
-      "shipping": "로켓배송",
-      "status": "정상",
-      "url": "https://link.coupang.com/a/gttzQ73rUI"
-    },
-    {
-      "name": "큐센 Q104 LCD 기계식 키보드 핑크솔트",
-      "price": "74,800원",
-      "shipping": "로켓배송",
-      "status": "정상",
-      "url": "https://link.coupang.com/a/gq2xKVmbHU"
-    },
-    {
-      "name": "퓨어나인 셀프케어 S9 반려동물 정수기 5L",
-      "price": "95,220원",
-      "shipping": "로켓배송",
-      "status": "11/30 교체",
-      "url": "https://link.coupang.com/a/i5q5zXNn5g"
-    },
-    {
-      "name": "그루브스톤 GV10 기계식 키보드 크레용",
-      "price": "132,000원",
-      "shipping": "무료배송",
-      "status": "11/30 교체",
-      "url": "https://link.coupang.com/a/i5q9GrCdRA"
+      "lines": ["인스타와 함께 운영 계획", "리뷰 숏폼 채널 준비 중"],
+      "detail": {
+        "lead": "인스타 릴스와 같은 소재를 쇼츠로 함께 올리는 방향",
+        "stats": [
+          { "k": "상태", "v": "개설 예정" },
+          { "k": "형식", "v": "쇼츠" },
+          { "k": "시작", "v": "인스타와 함께" },
+          { "k": "편집", "v": "직접" }
+        ],
+        "sections": [
+          {
+            "title": "준비 순서",
+            "items": [
+              { "main": "1. 채널 이름·핸들 정하기", "sub": "인스타와 같은 이름으로 맞추기" },
+              { "main": "2. 첫 쇼츠 소재 고르기", "sub": "릴스와 같은 영상을 그대로 올릴 수 있어요" },
+              { "main": "3. 설명란에 제휴 링크", "sub": "쿠팡 파트너스 고지 문구를 함께 넣기" }
+            ]
+          },
+          {
+            "title": "역할",
+            "items": [
+              { "main": "소재·대본·캡션은 제가", "sub": "영상 편집은 예슬 님이 직접 하시는 방식 그대로" }
+            ]
+          }
+        ],
+        "links": [],
+        "checks": [
+          { "id": "y1", "label": "채널 이름·핸들 정하기" },
+          { "id": "y2", "label": "첫 쇼츠 소재 고르기" },
+          { "id": "y3", "label": "설명란 고지 문구 준비" }
+        ]
+      }
     }
   ]
 }
