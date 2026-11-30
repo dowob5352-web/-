@@ -65,19 +65,19 @@
     }
     .hero img {
       width: 100%;
-      height: 248px;
+      height: 284px;
       object-fit: cover;
-      object-position: 50% 42%;
+      object-position: 50% 10%;
       display: block;
     }
     .speech {
       position: absolute;
       top: 14px;
       left: 14px;
-      max-width: 76%;
+      max-width: 72%;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 18px;
-      padding: 11px 14px 12px;
+      padding: 10px 13px 11px;
       box-shadow: 0 6px 18px rgba(70, 52, 32, 0.12);
     }
     .speech::after {
@@ -117,7 +117,7 @@
     .speech .msg {
       position: relative;
       z-index: 2;
-      font-size: 14.5px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: -0.3px;
       color: #2A2320;
@@ -377,7 +377,7 @@
       .card .title { font-size: 14px; }
       .card .lines p { font-size: 11.5px; }
       .card .btn { font-size: 13.5px; padding: 0 12px; }
-      .hero img { height: 224px; }
+      .hero img { height: 258px; }
     }
   </style>
 </head>
@@ -444,7 +444,7 @@
 
       document.getElementById('bar').innerHTML = (data.bar || []).map(c => `
         <div class="cell">
-          <div class="v ${esc(c.tone)} tx">${esc(c.value)}</div>
+          <div class="v tone-${esc(c.tone)} tx">${esc(c.value)}</div>
           <div class="l">${esc(c.label)}</div>
         </div>`).join('');
 
