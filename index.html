@@ -165,20 +165,24 @@
     .card.blue  { background: var(--blue-bg); }
     .card.green { background: var(--green-bg); }
     .card.amber { background: var(--amber-bg); }
-    .card .head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .card .head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .card .title {
-      display: flex; align-items: center; gap: 5px;
-      font-size: 15px; font-weight: 800; letter-spacing: -0.4px;
-      white-space: nowrap;
+      display: flex; align-items: center; gap: 4px;
+      min-width: 0;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -0.5px;
+    }
+    .card .title .em { flex: none; }
+    .card .title .nm {
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
     .card .badge {
       flex: none;
       background: rgba(255, 255, 255, 0.86);
       border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 10.5px;
+      padding: 2px 7px;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.3px;
       color: #5D5449;
     }
     .card.rose  .badge { color: var(--rose-flag); }
@@ -373,8 +377,9 @@
     .memo-wrap textarea:focus { outline: 2px solid #E7DECD; outline-offset: -1px; }
     .memo-hint { font-size: 11px; color: #B8AF9F; margin-top: 5px; text-align: right; min-height: 14px; }
 
-    @media (max-width: 360px) {
-      .card .title { font-size: 14px; }
+    @media (max-width: 400px) {
+      .card .title { font-size: 13.5px; }
+      .card .badge { font-size: 9.5px; padding: 2px 6px; }
       .card .lines p { font-size: 11.5px; }
       .card .btn { font-size: 13.5px; padding: 0 12px; }
       .hero img { height: 258px; }
@@ -451,7 +456,7 @@
       document.getElementById('grid').innerHTML = (data.channels || []).map(ch => `
         <article class="card ${esc(ch.tone)}">
           <div class="head">
-            <div class="title"><span>${esc(ch.emoji)}</span>${esc(ch.name)}</div>
+            <div class="title"><span class="em">${esc(ch.emoji)}</span><span class="nm">${esc(ch.name)}</span></div>
             <span class="badge">${esc(ch.badge)}</span>
           </div>
           <div class="lines">${(ch.lines || []).map(l => `<p>${esc(l)}</p>`).join('')}</div>
