@@ -67,26 +67,26 @@
       width: 100%;
       height: 284px;
       object-fit: cover;
-      object-position: 50% 10%;
+      object-position: 50% 50%;
       display: block;
     }
     .speech {
       position: absolute;
-      top: 14px;
-      left: 14px;
-      max-width: 72%;
+      top: 12px;
+      left: 12px;
+      max-width: 58%;
       background: rgba(255, 255, 255, 0.97);
-      border-radius: 18px;
-      padding: 10px 13px 11px;
-      box-shadow: 0 6px 18px rgba(70, 52, 32, 0.12);
+      border-radius: 17px;
+      padding: 9px 12px 10px;
+      box-shadow: 0 6px 18px rgba(70, 52, 32, 0.14);
     }
     .speech::after {
       content: "";
       position: absolute;
-      left: 22px;
-      bottom: -7px;
-      width: 16px;
-      height: 16px;
+      left: 20px;
+      bottom: -6px;
+      width: 14px;
+      height: 14px;
       background: rgba(255, 255, 255, 0.97);
       border-radius: 3px;
       transform: rotate(45deg) skew(6deg, 6deg);
@@ -117,11 +117,12 @@
     .speech .msg {
       position: relative;
       z-index: 2;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       letter-spacing: -0.3px;
       color: #2A2320;
       line-height: 1.42;
+      word-break: keep-all;
     }
     .speech .msg b { color: var(--rose-flag); }
 
@@ -385,6 +386,8 @@
       .card .lines p { font-size: 12px; }
       .card .btn { font-size: 13.5px; padding: 0 12px; }
       .hero img { height: 246px; }
+      .speech { max-width: 58%; padding: 8px 11px 9px; }
+      .speech .msg { font-size: 12.8px; }
     }
   </style>
 </head>
