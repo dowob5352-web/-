@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-01 13:26",
-  "checkedAt": "2026-12-01 13:26",
-  "liveDate": "12.01",
-  "assistantMessage": "2차 상품 게시 완료! <b>황금계란쉐이커</b> 스레드 + 인포크링크 등록",
+  "updatedAt": "2026-12-02 07:47",
+  "checkedAt": "2026-12-02 07:47",
+  "liveDate": "12.02",
+  "assistantMessage": "3차 소싱 완료! <b>양면테이프</b> 조사·대본 준비",
   "bar": [
     {
       "value": "4채널",
@@ -30,57 +30,57 @@
       "id": "threads",
       "emoji": "🧵",
       "name": "스레드",
-      "badge": "시범 운영",
+      "badge": "본 계정",
       "tone": "rose",
       "lines": [
-        "@08to18_survivor",
-        "이틀마다 10시 상품 조사"
+        "@ttolttol_shop (본 계정)",
+        "이틀마다 소싱 ↔ 업로드"
       ],
       "detail": {
-        "lead": "게시물 2건 · 외부 댓글 0건 · 2차 상품 스레드 게시·첫 댓글 고정 완료",
+        "lead": "본 계정 @ttolttol_shop 게시물 0건 · 시범 계정 @08to18_survivor 게시물 2건 · 3차 소싱 완료",
         "stats": [
           {
-            "k": "조회수",
+            "k": "본 계정 게시물",
+            "v": "0건"
+          },
+          {
+            "k": "시범 게시물",
+            "v": "2건"
+          },
+          {
+            "k": "시범 조회수",
             "v": "46회"
           },
           {
-            "k": "조회한 사람",
-            "v": "39명"
-          },
-          {
-            "k": "좋아요",
+            "k": "시범 좋아요",
             "v": "1"
-          },
-          {
-            "k": "댓글",
-            "v": "1 (본인)"
           }
         ],
         "sections": [
           {
-            "title": "이번 조사 (2차)",
+            "title": "이번 조사 (3차 · 12/02)",
             "items": [
               {
-                "main": "리빙핏 편식 zero 황금 계란 쉐이커",
-                "sub": "6,500원 · 판매자로켓 오늘 도착 · 상품평 4점(44)",
-                "flag": "게시 완료",
-                "url": "https://link.coupang.com/a/i7cG0mUGSi"
+                "main": "득공드 초강력 자국없는 투명 양면 테이프, 4개",
+                "sub": "7,900원 · 무료배송 내일 도착 · 상품평 667 · 판매자 반타",
+                "flag": "조사 완료",
+                "url": "https://link.coupang.com/a/i8GVGhHzRk"
               },
               {
                 "main": "유튜브 원본",
-                "sub": "꿀템소품샵 · 2026-06-25 · 조회 2,552회 · 구독자 57명",
-                "url": "https://www.youtube.com/shorts/3WucFg7Tnk8"
+                "sub": "살림보따리 · 2026-09-12 · 조회 78,269회 · 구독자 6,580명",
+                "url": "https://www.youtube.com/shorts/klOb5BoKpBI"
               },
               {
-                "main": "샤오홍슈 참고 영상 5건",
-                "sub": "좋아요 비교 선정 · 雯雯在长大 584 · PL 吃货日记 766 · 河童丸 328 · 章鱼丸子@ 318 · 爱笑的小霖宝 39",
-                "flag": "보충 완료",
-                "url": "https://www.rednote.com/discovery/item/6a81199d0000000025016d47?xsec_token=ABlbCsPGaIHTBwKMJ3EyO9tktct24qqiT7MZIsWwZpex8=&xsec_source=pc_search&source=web_search_result_notes"
+                "main": "샤오홍슈 참고 영상 4건",
+                "sub": "畅畅的小窝 37 · 诶壹呀 524 · lucky小兔子 14 · 爱吃鱼肉粥 25",
+                "flag": "전체 URL 확보",
+                "url": "https://www.rednote.com/discovery/item/6ab7b3770000000018004427?xsec_token=ABfr_bMmCQl5c9_4AqaRFsS-a2qmop7MmlQy1k0ICQb8k=&xsec_source=pc_search"
               }
             ]
           },
           {
-            "title": "게시물",
+            "title": "게시물 (시범 계정)",
             "items": [
               {
                 "main": "황금계란쉐이커🧡 (리빙핏 편식 zero)",
@@ -98,8 +98,12 @@
             "title": "다음 일정",
             "items": [
               {
-                "main": "3차 상품 조사",
-                "sub": "2026-12-03(목) 10:00 · 조사 후 게시안 보고"
+                "main": "3차 상품 업로드",
+                "sub": "2026-12-03(목) · 편집본 받은 뒤 본문·첫 댓글 승인 후 게시"
+              },
+              {
+                "main": "4차 소싱",
+                "sub": "2026-12-04(금) · 이틀마다 소싱↔업로드 교대"
               },
               {
                 "main": "인포크 품절 감시",
@@ -127,15 +131,15 @@
         ],
         "links": [
           {
-            "label": "프로필 열기",
-            "url": "https://www.threads.com/@08to18_survivor"
+            "label": "본 계정 프로필 열기",
+            "url": "https://www.threads.com/@ttolttol_shop"
           },
           {
-            "label": "이번 게시물 열기",
+            "label": "시범 계정 게시물 1",
             "url": "https://www.threads.com/@08to18_survivor/post/DgZGr3pjJlD"
           },
           {
-            "label": "첫 게시물 열기",
+            "label": "시범 계정 게시물 2",
             "url": "https://www.threads.com/@08to18_survivor/post/DgU1RdwjF24"
           }
         ],
@@ -149,27 +153,27 @@
       "badge": "7개",
       "tone": "blue",
       "lines": [
-        "매일 14시 품절 감시",
-        "Notion 관리표 연동"
+        "ttolttol_shop · 08to18_survivor",
+        "매일 14시 품절 감시"
       ],
       "detail": {
-        "lead": "등록 상품 7개 전원 판매 중 · 오늘 품절 0건",
+        "lead": "시범 계정 링크 7개 판매 중(12/01 확인) · 본 계정 링크 상품 등록 준비",
         "stats": [
           {
-            "k": "전체 방문",
+            "k": "전체 방문(12/01)",
             "v": "43"
-          },
-          {
-            "k": "오늘 방문",
-            "v": "3"
           },
           {
             "k": "등록 상품",
             "v": "7개"
           },
           {
-            "k": "판매 중",
+            "k": "판매 중(12/01)",
             "v": "7개"
+          },
+          {
+            "k": "오늘 품절",
+            "v": "미확인"
           }
         ],
         "sections": [
@@ -225,14 +229,22 @@
             "items": [
               {
                 "main": "품절 감시",
-                "sub": "2026-12-01(화) 14:00 · 7개 재고 확인, 품절이면 같은 모델 대체품으로 교체"
+                "sub": "2026-12-02(수) 14:00 · 7개 재고 확인, 품절이면 같은 모델로 교체"
+              },
+              {
+                "main": "본 계정 링크 상품 등록",
+                "sub": "3차 상품 게시 승인 시 ttolttol_shop 링크에 블록 추가"
               }
             ]
           }
         ],
         "links": [
           {
-            "label": "인포크링크 열기",
+            "label": "인포크링크(본 계정)",
+            "url": "https://link.inpock.co.kr/ttolttol_shop"
+          },
+          {
+            "label": "인포크링크(시범)",
             "url": "https://link.inpock.co.kr/08to18_survivor"
           },
           {
