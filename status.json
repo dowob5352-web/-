@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-01 10:32",
-  "checkedAt": "2026-12-01 10:30",
+  "updatedAt": "2026-12-01 11:24",
+  "checkedAt": "2026-12-01 11:24",
   "liveDate": "12.01",
-  "assistantMessage": "2차 조사 완료! <b>황금 계란 쉐이커</b> 6,500원 · <b>확인 대기 1건</b>",
+  "assistantMessage": "2차 조사 완료! <b>황금 계란 쉐이커</b> 6,500원 · <b>샤오홍슈 5건 보충</b>",
   "bar": [
     {
       "value": "4채널",
@@ -37,7 +37,7 @@
         "이틀마다 10시 상품 조사"
       ],
       "detail": {
-        "lead": "첫 게시물 1건 · 외부 댓글 0건 · 2차 상품 조사 완료(샤오홍슈 0건)",
+        "lead": "첫 게시물 1건 · 외부 댓글 0건 · 2차 상품 조사 완료(샤오홍슈 5건 선정)",
         "stats": [
           {
             "k": "조회수",
@@ -72,9 +72,10 @@
                 "url": "https://www.youtube.com/shorts/3WucFg7Tnk8"
               },
               {
-                "main": "샤오홍슈 참고 영상",
-                "sub": "0건 — 로그아웃 상태로 검색 불가, 로그인 화면도 열리지 않음",
-                "flag": "보류"
+                "main": "샤오홍슈 참고 영상 5건",
+                "sub": "좋아요 비교 선정 · 雯雯在长大 584 · PL 吃货日记 766 · 河童丸 328 · 章鱼丸子@ 318 · 爱笑的小霖宝 39",
+                "flag": "보충 완료",
+                "url": "https://www.rednote.com/discovery/item/6a81199d0000000025016d47?xsec_token=ABlbCsPGaIHTBwKMJ3EyO9tktct24qqiT7MZIsWwZpex8=&xsec_source=pc_search&source=web_search_result_notes"
               }
             ]
           },
@@ -140,7 +141,7 @@
           },
           {
             "id": "t3",
-            "label": "샤오홍슈 로그인 다시 하기"
+            "label": "샤오홍슈 5건 영상 확인"
           }
         ]
       }
