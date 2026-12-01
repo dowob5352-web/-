@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-01 11:24",
-  "checkedAt": "2026-12-01 11:24",
+  "updatedAt": "2026-12-01 13:26",
+  "checkedAt": "2026-12-01 13:26",
   "liveDate": "12.01",
-  "assistantMessage": "2차 조사 완료! <b>황금 계란 쉐이커</b> 6,500원 · <b>샤오홍슈 5건 보충</b>",
+  "assistantMessage": "2차 상품 게시 완료! <b>황금계란쉐이커</b> 스레드 + 인포크링크 등록",
   "bar": [
     {
       "value": "4채널",
@@ -15,12 +15,12 @@
       "tone": "dark"
     },
     {
-      "value": "1건",
+      "value": "0건",
       "label": "확인 대기",
-      "tone": "amber"
+      "tone": "green"
     },
     {
-      "value": "6개",
+      "value": "7개",
       "label": "등록 상품",
       "tone": "dark"
     }
@@ -37,7 +37,7 @@
         "이틀마다 10시 상품 조사"
       ],
       "detail": {
-        "lead": "첫 게시물 1건 · 외부 댓글 0건 · 2차 상품 조사 완료(샤오홍슈 5건 선정)",
+        "lead": "게시물 2건 · 외부 댓글 0건 · 2차 상품 스레드 게시·첫 댓글 고정 완료",
         "stats": [
           {
             "k": "조회수",
@@ -63,7 +63,7 @@
               {
                 "main": "리빙핏 편식 zero 황금 계란 쉐이커",
                 "sub": "6,500원 · 판매자로켓 오늘 도착 · 상품평 4점(44)",
-                "flag": "조사 완료",
+                "flag": "게시 완료",
                 "url": "https://link.coupang.com/a/i7cG0mUGSi"
               },
               {
@@ -83,6 +83,11 @@
             "title": "게시물",
             "items": [
               {
+                "main": "황금계란쉐이커🧡 (리빙핏 편식 zero)",
+                "sub": "2026-12-01 13:20 게시 · 첫 댓글 고정 · 인포크링크 등록",
+                "url": "https://www.threads.com/@08to18_survivor/post/DgZGr3pjJlD"
+              },
+              {
                 "main": "강아지 UFO 변신볼 (블루 LED 3구)",
                 "sub": "2026-11-29 21:33 게시 · 조회 46회 · 좋아요 1 · 외부 댓글 0",
                 "url": "https://www.threads.com/@08to18_survivor/post/DgU1RdwjF24"
@@ -93,12 +98,12 @@
             "title": "다음 일정",
             "items": [
               {
-                "main": "새 상품 게시안 승인",
-                "sub": "대본·캡션 준비 완료 · 승인해 주시면 본문·첫 댓글 작성"
+                "main": "3차 상품 조사",
+                "sub": "2026-12-03(목) 10:00 · 조사 후 게시안 보고"
               },
               {
-                "main": "3차 상품 조사",
-                "sub": "2026-12-03(목) 10:00"
+                "main": "인포크 품절 감시",
+                "sub": "매일 14:00 · 등록 상품 7개 재고 확인"
               }
             ]
           },
@@ -126,38 +131,29 @@
             "url": "https://www.threads.com/@08to18_survivor"
           },
           {
+            "label": "이번 게시물 열기",
+            "url": "https://www.threads.com/@08to18_survivor/post/DgZGr3pjJlD"
+          },
+          {
             "label": "첫 게시물 열기",
             "url": "https://www.threads.com/@08to18_survivor/post/DgU1RdwjF24"
           }
         ],
-        "checks": [
-          {
-            "id": "t1",
-            "label": "2차 조사 결과 확인"
-          },
-          {
-            "id": "t2",
-            "label": "새 게시물 승인 여부 정하기"
-          },
-          {
-            "id": "t3",
-            "label": "샤오홍슈 5건 영상 확인"
-          }
-        ]
+        "checks": []
       }
     },
     {
       "id": "inpock",
       "emoji": "🔗",
       "name": "인포크·쿠팡",
-      "badge": "6개",
+      "badge": "7개",
       "tone": "blue",
       "lines": [
         "매일 14시 품절 감시",
         "Notion 관리표 연동"
       ],
       "detail": {
-        "lead": "등록 상품 6개 전원 판매 중 · 오늘 품절 0건",
+        "lead": "등록 상품 7개 전원 판매 중 · 오늘 품절 0건",
         "stats": [
           {
             "k": "전체 방문",
@@ -169,17 +165,23 @@
           },
           {
             "k": "등록 상품",
-            "v": "6개"
+            "v": "7개"
           },
           {
             "k": "판매 중",
-            "v": "6개"
+            "v": "7개"
           }
         ],
         "sections": [
           {
             "title": "등록 상품 (최신순)",
             "items": [
+              {
+                "main": "황금계란쉐이커🧡 (리빙핏 편식 zero)",
+                "sub": "6,500원 · 판매자로켓 · 총 클릭 0",
+                "flag": "12/01 등록",
+                "url": "https://link.coupang.com/a/i7cG0mUGSi"
+              },
               {
                 "main": "강아지 UFO 변신볼 (블루 LED 3구)",
                 "sub": "18,000원 · 무료배송 · 총 클릭 2",
@@ -223,7 +225,7 @@
             "items": [
               {
                 "main": "품절 감시",
-                "sub": "2026-12-01(화) 14:00 · 6개 재고 확인, 품절이면 같은 모델 대체품으로 교체"
+                "sub": "2026-12-01(화) 14:00 · 7개 재고 확인, 품절이면 같은 모델 대체품으로 교체"
               }
             ]
           }
@@ -238,20 +240,7 @@
             "url": "https://app.notion.com/p/428f8015ec8d81f89d5afcd2b565a2a9"
           }
         ],
-        "checks": [
-          {
-            "id": "i1",
-            "label": "14시 품절 감시 결과 확인"
-          },
-          {
-            "id": "i2",
-            "label": "퓨어나인 S9 판매 상태 보기"
-          },
-          {
-            "id": "i3",
-            "label": "그루브스톤 GV10 판매 상태 보기"
-          }
-        ]
+        "checks": []
       }
     },
     {
