@@ -1,8 +1,8 @@
 {
-  "updatedAt": "2026-12-02 10:20",
-  "checkedAt": "2026-12-02 10:20",
+  "updatedAt": "2026-12-02 11:52",
+  "checkedAt": "2026-12-02 11:52",
   "liveDate": "12.02",
-  "assistantMessage": "12/2 정기 소싱도 완료! <b>4바퀴 접이식 카트</b> 조사·대본 준비",
+  "assistantMessage": "12/2 정기 소싱 완료! <b>4바퀴 접이식 카트</b> 참고 영상 4건 확보",
   "bar": [
     {
       "value": "4채널",
@@ -72,9 +72,10 @@
                 "url": "https://www.youtube.com/shorts/HRvp2FTv4cM"
               },
               {
-                "main": "샤오홍슈 참고 영상",
-                "sub": "조건 통과 0건 · 4바퀴 장바구니 카트로 쏠려 외형 불일치",
-                "flag": "부족"
+                "main": "샤오홍슈 참고 영상 4건",
+                "sub": "一只小松徐 295 · 臭臭会生活 283 · 红薯202603 9 · 七七八八 1 · 전체 URL 확보",
+                "flag": "전체 URL 확보",
+                "url": "https://www.rednote.com/discovery/item/6a545a0f000000002201b865?xsec_token=ABEUZ0y4uEQtgDsiH1ZZ7wfE7v6N3vrUOpCFQdrXRpfV4=&xsec_source=pc_search"
               }
             ]
           },
